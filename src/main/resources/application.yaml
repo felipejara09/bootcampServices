@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+
+adapters:
+  capability:
+    base-url: http://localhost:8081
+
+spring:
+  application:
+    name: bootcamp-service
+
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5433/bootcamp
+    username: postgres
+    password: postgrespwd123
+    pool:
+      enabled: true
+      initial-size: 5
+      max-size: 20
+
+
+
+  jackson:
+    default-property-inclusion: non_null
+
+logging:
+  level:
+    root: INFO
+    org.springframework.r2dbc: DEBUG

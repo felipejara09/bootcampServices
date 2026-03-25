@@ -1,0 +1,22 @@
+package com.example.bootcamp.infrastructure.adapters.persistenceadapter.mapper;
+
+
+import com.example.bootcamp.domain.model.Bootcamp;
+import com.example.bootcamp.infrastructure.adapters.persistenceadapter.entity.BootcampEntity;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+
+@Mapper(componentModel = "spring")
+public interface BootcampEntityMapper {
+
+    @Mapping(target = "id", source = "id")
+    @Mapping(target = "name", source = "name")
+    @Mapping(target = "description", source = "description")
+    @Mapping(target = "launchDate", source = "launchDate")
+    @Mapping(target = "duration", source = "duration")
+    BootcampEntity toEntity(Bootcamp bootcamp);
+
+    @Mapping(target = "capabilityIds", ignore = true)
+    Bootcamp toDomain(BootcampEntity entity);
+}

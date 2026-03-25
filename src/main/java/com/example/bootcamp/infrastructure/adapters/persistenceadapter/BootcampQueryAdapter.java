@@ -1,51 +1,63 @@
 package com.example.bootcamp.infrastructure.adapters.persistenceadapter;
 
 
+import com.example.bootcamp.domain.enums.SortDirection;
 import com.example.bootcamp.domain.model.BootcampListItemFlat;
 import com.example.bootcamp.domain.model.BootcampPageQuery;
 import com.example.bootcamp.domain.model.PageModel;
 import com.example.bootcamp.domain.spi.BootcampQueryPort;
-import com.example.bootcamp.infrastructure.adapters.persistenceadapter.query.BootcampQuerySqlBuilder;
+import com.example.bootcamp.infrastructure.adapters.persistenceadapter.entity.BootcampSummaryEntity;
+import com.example.bootcamp.infrastructure.adapters.persistenceadapter.repository.BootcampSummaryRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.r2dbc.core.DatabaseClient;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import reactor.core.publisher.Mono;
 
-import java.time.LocalDate;
 import java.util.List;
-import java.util.UUID;
 
 @RequiredArgsConstructor
 public class BootcampQueryAdapter implements BootcampQueryPort {
 
-    private final DatabaseClient databaseClient;
+    private final BootcampSummaryRepository bootcampSummaryRepository;
 
     @Override
     public Mono<PageModel<BootcampListItemFlat>> findPage(BootcampPageQuery query) {
-        int offset = query.page() * query.size();
-        String dataSql = BootcampQuerySqlBuilder.buildFindPageSql(query);
-        String countSql = "SELECT COUNT(*) AS total FROM bootcamps";
+        PageRequest pageRequest = PageRequest.of(
+                query.page(),
+                query.size(),
+                buildSort(query)
+        );
 
-        Mono<Long> totalMono = databaseClient.sql(countSql)
-                .map((row, metadata) -> row.get("total", Long.class))
-                .one()
-                .defaultIfEmpty(0L);
+        Mono<Long> totalMono = bootcampSummaryRepository.count();
 
-        Mono<List<BootcampListItemFlat>> contentMono = databaseClient.sql(dataSql)
-                .bind("limit", query.size())
-                .bind("offset", offset)
-                .map((row, metadata) -> new BootcampListItemFlat(
-                        row.get("id", UUID.class),
-                        row.get("name", String.class),
-                        row.get("description", String.class),
-                        row.get("launch_date", LocalDate.class),
-                        row.get("duration", Integer.class),
-                        row.get("capability_count", Long.class).intValue()
-                ))
-                .all()
+        Mono<List<BootcampListItemFlat>> contentMono = bootcampSummaryRepository.findAllBy(pageRequest)
+                .map(this::toFlatModel)
                 .collectList();
 
         return Mono.zip(totalMono, contentMono)
                 .map(tuple -> buildPage(query, tuple.getT1(), tuple.getT2()));
+    }
+
+    private BootcampListItemFlat toFlatModel(BootcampSummaryEntity entity) {
+        return new BootcampListItemFlat(
+                entity.getId(),
+                entity.getName(),
+                entity.getDescription(),
+                entity.getLaunchDate(),
+                entity.getDuration(),
+                entity.getCapabilityCount() == null ? 0 : entity.getCapabilityCount()
+        );
+    }
+
+    private Sort buildSort(BootcampPageQuery query) {
+        Sort.Direction direction =
+                query.direction() == SortDirection.ASC ? Sort.Direction.ASC : Sort.Direction.DESC;
+
+        return switch (query.sortBy()) {
+            case NAME -> Sort.by(direction, "name");
+            case CAPABILITY_COUNT -> Sort.by(direction, "capabilityCount")
+                    .and(Sort.by(Sort.Direction.ASC, "name"));
+        };
     }
 
     private PageModel<BootcampListItemFlat> buildPage(

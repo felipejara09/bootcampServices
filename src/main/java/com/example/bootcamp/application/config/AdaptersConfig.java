@@ -11,6 +11,7 @@ import com.example.bootcamp.infrastructure.adapters.persistenceadapter.BootcampQ
 import com.example.bootcamp.infrastructure.adapters.persistenceadapter.mapper.BootcampEntityMapper;
 import com.example.bootcamp.infrastructure.adapters.persistenceadapter.repository.BootcampCapabilityRepository;
 import com.example.bootcamp.infrastructure.adapters.persistenceadapter.repository.BootcampRepository;
+import com.example.bootcamp.infrastructure.adapters.persistenceadapter.repository.BootcampSummaryRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -34,8 +35,8 @@ public class AdaptersConfig {
     }
 
     @Bean
-    public BootcampQueryPort bootcampQueryPort(DatabaseClient databaseClient) {
-        return new BootcampQueryAdapter(databaseClient);
+    public BootcampQueryPort bootcampQueryPort(BootcampSummaryRepository bootcampSummaryRepository) {
+        return new BootcampQueryAdapter(bootcampSummaryRepository);
     }
 
     @Bean

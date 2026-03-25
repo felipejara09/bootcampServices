@@ -6,7 +6,6 @@ import com.example.bootcamp.domain.spi.BootcampPersistencePort;
 import com.example.bootcamp.domain.spi.BootcampQueryPort;
 import com.example.bootcamp.domain.spi.CapabilityGatewayPort;
 import com.example.bootcamp.domain.usecase.BootcampUseCase;
-import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

@@ -1,6 +1,5 @@
 package com.example.bootcamp.infrastructure.adapters.capabilityadapter.dto;
 
-import com.example.bootcamp.infrastructure.adapters.persistenceadapter.entity.BootcampCapabilityEntity;
 import lombok.Getter;
 import lombok.Setter;
 

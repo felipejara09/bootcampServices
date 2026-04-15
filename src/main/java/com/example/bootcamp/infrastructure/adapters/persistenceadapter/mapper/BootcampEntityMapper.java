@@ -6,6 +6,9 @@ import com.example.bootcamp.infrastructure.adapters.persistenceadapter.entity.Bo
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import java.util.List;
+import java.util.UUID;
+
 
 @Mapper(componentModel = "spring")
 public interface BootcampEntityMapper {
@@ -19,4 +22,15 @@ public interface BootcampEntityMapper {
 
     @Mapping(target = "capabilityIds", ignore = true)
     Bootcamp toDomain(BootcampEntity entity);
+
+    default Bootcamp toDomainWithCapabilities(BootcampEntity entity, List<UUID> capabilityIds) {
+        return new Bootcamp(
+                entity.getId(),
+                entity.getName(),
+                entity.getDescription(),
+                entity.getLaunchDate(),
+                entity.getDuration(),
+                capabilityIds
+        );
+    }
 }

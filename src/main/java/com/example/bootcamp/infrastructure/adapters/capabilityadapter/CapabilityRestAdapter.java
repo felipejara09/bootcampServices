@@ -9,6 +9,7 @@ import com.example.bootcamp.infrastructure.adapters.capabilityadapter.dto.Capabi
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 import java.util.List;
 import java.util.UUID;
@@ -68,5 +69,15 @@ public class CapabilityRestAdapter implements CapabilityGatewayPort {
                                 .toList()
                 ))
                 .onErrorMap(error -> new TechnicalException(error, TechnicalMessage.CAPABILITY_SERVICE_ERROR));
+    }
+
+    @Override
+    public Mono<Void> deleteCapability(UUID capabilityId) {
+        return capabilityWebClient.delete()
+                .uri("/api/v1/capabilities/{id}", capabilityId)
+                .retrieve()
+                .bodyToMono(Void.class)
+                .onErrorMap(error ->
+                        new TechnicalException(error, TechnicalMessage.CAPABILITY_SERVICE_ERROR));
     }
 }

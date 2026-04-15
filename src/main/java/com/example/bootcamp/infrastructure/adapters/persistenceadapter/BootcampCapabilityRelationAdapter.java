@@ -4,6 +4,7 @@ import com.example.bootcamp.domain.spi.BootcampCapabilityRelationPort;
 import com.example.bootcamp.infrastructure.adapters.persistenceadapter.repository.BootcampCapabilityRepository;
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 import java.util.UUID;
 
@@ -16,5 +17,15 @@ public class BootcampCapabilityRelationAdapter implements BootcampCapabilityRela
     public Flux<UUID> findCapabilityIdsByBootcampId(UUID bootcampId) {
         return repository.findAllByBootcampId(bootcampId)
                 .map(relation -> relation.getCapabilityId());
+    }
+
+    @Override
+    public Mono<Long> countBootcampsByCapabilityId(UUID capabilityId) {
+        return repository.findAllByCapabilityId(capabilityId).count();
+    }
+
+    @Override
+    public Mono<Void> deleteByBootcampId(UUID bootcampId) {
+        return repository.deleteAllByBootcampId(bootcampId);
     }
 }

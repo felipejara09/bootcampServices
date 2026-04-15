@@ -21,12 +21,16 @@ public enum TechnicalMessage {
     BOOTCAMP_DURATION_REQUIRED("400-4", "Bootcamp duration is required", "duration"),
     BOOTCAMP_NAME_TOO_LONG("400-5", "Bootcamp name must not exceed 50 characters", "name"),
     BOOTCAMP_DESCRIPTION_TOO_LONG("400-6", "Bootcamp description must not exceed 90 characters", "description"),
-    BOOTCAMP_MIN_CAPABILITIES("400-7", "Bootcamp must have at least 1 capability", "capabilityIds"),
-    BOOTCAMP_MAX_CAPABILITIES("400-8", "Bootcamp must have at most 4 capabilities", "capabilityIds"),
-    BOOTCAMP_DUPLICATED_CAPABILITIES("400-9", "Bootcamp must not contain duplicated capabilities", "capabilityIds"),
+    BOOTCAMP_MIN_CAPABILITIES("400-7", "Bootcamp must have at least 1 capability", "capabilityIds_"),
+    BOOTCAMP_MAX_CAPABILITIES("400-8", "Bootcamp must have at most 4 capabilities", "capabilityIds__"),
+    BOOTCAMP_DUPLICATED_CAPABILITIES("400-9", "Bootcamp must not contain duplicated capabilities", "capabilityIds___"),
     BOOTCAMP_CAPABILITY_NOT_FOUND("400-10", "One or more capabilities do not exist", "capabilityIds"),
     BOOTCAMP_ALREADY_EXISTS("400-11", "Bootcamp already exists", "name"),
+    BOOTCAMP_ID_REQUIRED("400-12", "Bootcamp id is required", "id"),
+    BOOTCAMP_NOT_FOUND("404-1", "Bootcamp not found", "id"),
     CAPABILITY_SERVICE_ERROR("503-1", "Capability service is unavailable", "");private final String code;
+
+
     private final String message;
     private final String param;
 }

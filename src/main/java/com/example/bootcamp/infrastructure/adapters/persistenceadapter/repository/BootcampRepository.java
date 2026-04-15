@@ -8,4 +8,6 @@ import java.util.UUID;
 
 public interface BootcampRepository extends ReactiveCrudRepository<BootcampEntity, UUID> {
     Mono<Boolean> existsByName(String name);
+
+    Mono<Boolean> existsById(UUID id);
 }

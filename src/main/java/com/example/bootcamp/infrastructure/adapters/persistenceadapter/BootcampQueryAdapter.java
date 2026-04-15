@@ -8,12 +8,14 @@ import com.example.bootcamp.domain.model.PageModel;
 import com.example.bootcamp.domain.spi.BootcampQueryPort;
 import com.example.bootcamp.infrastructure.adapters.persistenceadapter.entity.BootcampSummaryEntity;
 import com.example.bootcamp.infrastructure.adapters.persistenceadapter.repository.BootcampSummaryRepository;
+import com.example.bootcamp.infrastructure.entrypoints.util.Constants;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
+
 
 @RequiredArgsConstructor
 public class BootcampQueryAdapter implements BootcampQueryPort {
@@ -54,9 +56,9 @@ public class BootcampQueryAdapter implements BootcampQueryPort {
                 query.direction() == SortDirection.ASC ? Sort.Direction.ASC : Sort.Direction.DESC;
 
         return switch (query.sortBy()) {
-            case NAME -> Sort.by(direction, "name");
-            case CAPABILITY_COUNT -> Sort.by(direction, "capabilityCount")
-                    .and(Sort.by(Sort.Direction.ASC, "name"));
+            case NAME -> Sort.by(direction, Constants.DEFAULT_SORT_BY);
+            case CAPABILITY_COUNT -> Sort.by(direction, Constants.CAPABILITY_COUNT_)
+                    .and(Sort.by(Sort.Direction.ASC, Constants.NAME));
         };
     }
 

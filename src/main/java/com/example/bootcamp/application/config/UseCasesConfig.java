@@ -1,10 +1,7 @@
 package com.example.bootcamp.application.config;
 
 import com.example.bootcamp.domain.api.BootcampServicePort;
-import com.example.bootcamp.domain.spi.BootcampCapabilityRelationPort;
-import com.example.bootcamp.domain.spi.BootcampPersistencePort;
-import com.example.bootcamp.domain.spi.BootcampQueryPort;
-import com.example.bootcamp.domain.spi.CapabilityGatewayPort;
+import com.example.bootcamp.domain.spi.*;
 import com.example.bootcamp.domain.usecase.BootcampUseCase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,13 +14,15 @@ public class UseCasesConfig {
                 BootcampPersistencePort bootcampPersistencePort,
                 BootcampQueryPort bootcampQueryPort,
                 BootcampCapabilityRelationPort bootcampCapabilityRelationPort,
-                CapabilityGatewayPort capabilityGatewayPort
+                CapabilityGatewayPort capabilityGatewayPort,
+                BootcampReportPublisherPort bootcampReportPublisherPort
         ) {
                 return new BootcampUseCase(
                         bootcampPersistencePort,
                         bootcampQueryPort,
                         bootcampCapabilityRelationPort,
-                        capabilityGatewayPort
+                        capabilityGatewayPort,
+                        bootcampReportPublisherPort
                 );
         }
 }

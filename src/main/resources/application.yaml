@@ -5,6 +5,8 @@ server:
 adapters:
   capability:
     base-url: http://localhost:8081
+  report:
+    base-url: http://localhost:8085
 
 spring:
   application:
